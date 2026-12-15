@@ -1,0 +1,33 @@
+{
+  "jobs": [
+    {
+      "id": "db",
+      "due": 8,
+      "after": ""
+    },
+    {
+      "id": "adapter",
+      "due": 8,
+      "after": "db"
+    },
+    {
+      "id": "app",
+      "due": 8,
+      "after": "adapter"
+    }
+  ],
+  "slots": [
+    {
+      "day": 3,
+      "capacity": 1
+    },
+    {
+      "day": 5,
+      "capacity": 1
+    },
+    {
+      "day": 8,
+      "capacity": 1
+    }
+  ]
+}

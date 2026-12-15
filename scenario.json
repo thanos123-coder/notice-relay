@@ -1,0 +1,44 @@
+{
+  "title": "The app deadline moves forward",
+  "note": "Bring the app deadline forward to day 7. The app takes day 5 and the adapter takes day 3, making the plan provisional because the database needs an earlier slot.",
+  "input": {
+    "jobs": [
+      {
+        "id": "db",
+        "due": 8,
+        "after": ""
+      },
+      {
+        "id": "adapter",
+        "due": 8,
+        "after": "db"
+      },
+      {
+        "id": "app",
+        "due": 7,
+        "after": "adapter"
+      }
+    ],
+    "slots": [
+      {
+        "day": 3,
+        "capacity": 1
+      },
+      {
+        "day": 5,
+        "capacity": 1
+      },
+      {
+        "day": 8,
+        "capacity": 1
+      }
+    ]
+  },
+  "table": "summary",
+  "expected": [
+    {
+      "status": "provisional",
+      "unresolved": 1
+    }
+  ]
+}

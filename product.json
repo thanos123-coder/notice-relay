@@ -1,0 +1,33 @@
+{
+  "name": "Notice Relay",
+  "slug": "notice-relay",
+  "job": "Work backward from deprecation dates through dependency chains and scarce customer upgrade windows.",
+  "category": "Engineering and data",
+  "color": "#584299",
+  "tint": "#eeeaff",
+  "story": "A customer migration team needs the database upgraded before an adapter and the adapter before an app. With an app deadline on day 8 and slots on days 3, 5 and 8, scheduling a shared team twice would miss the cutoff.",
+  "tables": {
+    "jobs": "id names one change, due is the latest day and after lists comma-separated prerequisite IDs. The id field cannot contain commas or leading or trailing whitespace.",
+    "slots": "day is unique and capacity gives the number of changes the team can perform."
+  },
+  "method": "Plan backwards from terminal jobs. Enforce strictly earlier days for prerequisites. Choose a ready job with a tight deadline and reserve the latest unused slot within its bound. Record blocking dependencies and unscheduled work.",
+  "handoff": "Use the appointment list and blocker log to request another window. Try extra capacity on a constrained day and compare the entire chain.",
+  "limits": "One job takes one slot. Greedy assignment can miss an alternative. A partial plan is provisional and must be rechecked end to end.",
+  "checks": "A three-step chain fits days 3, 5 and 8. Two steps cannot share a single day. Cycles remain unscheduled.",
+  "pilot": "Compare appointments with an earlier migration calendar and count deadline conflicts caught before invitations.",
+  "review": {
+    "change": "Added a displacement report for a feasible alternate schedule, separating rescheduled jobs from newly placed ones.",
+    "guide": "Check impact to estimate how many owners need an updated date. Use changes to find earlier and later commitments, the shift in days and jobs with no previous slot.",
+    "test": "Reordering a two-day plan moves one upgrade earlier and one later, then schedules the previously blocked prerequisite. An impossible plan has no change summary.",
+    "limit": "The alternate schedule proves feasibility when found. It does not minimize displaced appointments or use calendars outside the supplied days."
+  },
+  "upgrade": {
+    "table": "feasibility",
+    "title": "Distinguish a bad ordering from impossibility",
+    "guide": "Inspect the reason before asking for more capacity. A feasible result supplies every job and its day in alternate. Unverified means the bounded search could not settle the question.",
+    "example": "Three dependent jobs need three distinct days even with ten slots per day. The example uses days 3, 5 and 8.",
+    "change": "Added a bounded forward search that can repair provisional calendars or establish an impossibility under the supplied rules.",
+    "limit": "A new search is limited to 16 jobs, 40 active days and 400,000 transitions. Every job uses one slot and every prerequisite requires an earlier day."
+  },
+  "tip": "Follow the missing prerequisite on each provisional appointment. A dependent job can have a reserved date while an earlier step still needs a slot."
+}
